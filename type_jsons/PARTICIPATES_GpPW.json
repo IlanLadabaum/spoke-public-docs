@@ -6,7 +6,7 @@
     "to": "Pathway",
     "direction": "directed"
   },
-  "description": "A curated gene\u2013pathway membership relationship linking a human Gene to a human Pathway. Membership comes from WikiPathways or from the Reactome and PID collections distributed through PathwayCommons. Only memberships whose genes are represented in SPOKE are included. A gene\u2013pathway pair is represented once, even if the source repeats the gene.",
+  "description": "A curated gene–pathway membership relationship linking a human Gene to a human Pathway. Membership comes from WikiPathways or from the Reactome and PID collections distributed through PathwayCommons. These memberships are curated/literature-based rather than detected through unbiased experimental screens. Only memberships whose genes are represented in SPOKE are included. Each gene–pathway pair has one membership relationship, even if a source lists the gene repeatedly.",
   "sources": [
     "WikiPathways",
     "PathwayCommons"

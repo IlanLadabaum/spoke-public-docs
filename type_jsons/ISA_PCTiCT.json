@@ -1,0 +1,43 @@
+{
+  "type": "ISA_PCTiCT",
+  "kind": "edge",
+  "endpoints": {
+    "from": "ProvCellType",
+    "to": "CellType",
+    "direction": "directed"
+  },
+  "description": "An is-a relationship from a provisional cell type to an established Cell Ontology parent cell type.",
+  "sources": [
+    "Allen HMBA Basal Ganglia",
+    "Provisional Cell Ontology"
+  ],
+  "common_properties": [
+    {
+      "name": "sources",
+      "type": "list of strings",
+      "description": "Sources supporting the is-a relationship.",
+      "provenance": "extracted"
+    },
+    {
+      "name": "last_updated",
+      "type": "datetime",
+      "description": "Time the relationship was last updated.",
+      "provenance": "extracted"
+    }
+  ],
+  "curator_notes": null,
+  "source_contributions": [
+    {
+      "source": "Allen HMBA Basal Ganglia",
+      "scope": "Provisional, non-neuronal Group-level cell types from the HMBA basal ganglia consensus primate taxonomy CCN20250428, including glial, immune and vascular cell types.",
+      "description": "Basal Ganglia Ontology is-a relationships connect provisional Group-level cell types to their most specific established Cell Ontology parents, including parents reached through higher taxonomy levels. A Group may have multiple parents; these represent subtype relationships rather than equivalence to the broader parent cell type.",
+      "properties": []
+    },
+    {
+      "source": "Provisional Cell Ontology",
+      "scope": "Transcriptomically defined human brain cell types from the Siletti et al. 2023 whole-human-brain atlas (DOI: 10.1126/science.add7046).",
+      "description": "Relationships represent named Cell Ontology subclass parents asserted for the selected provisional cell types in PCL. Only parents represented by existing CellType nodes are included.",
+      "properties": []
+    }
+  ]
+}

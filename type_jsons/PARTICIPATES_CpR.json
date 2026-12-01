@@ -6,21 +6,17 @@
     "to": "Reaction",
     "direction": "directed"
   },
-  "description": "A compound takes part in a Reactome biochemical reaction as an input, output, or both. The edge does not distinguish these roles; catalysts, regulators and active units do not produce participation edges.",
+  "description": "A compound takes part in a biochemical reaction. Participation does not establish physiological reaction direction; any recorded side information has source-specific meaning. There is one relationship per Compound\u2013Reaction pair.",
   "sources": [
-    "Reactome"
+    "Reactome",
+    "kegg",
+    "metacyc (ported from SPOKE production)"
   ],
   "common_properties": [
     {
       "name": "sources",
       "type": "list of strings",
-      "description": "Sources contributing this relationship; includes Reactome.",
-      "provenance": "extracted"
-    },
-    {
-      "name": "version",
-      "type": "integer",
-      "description": "Reactome release number in which the relationship was last seen.",
+      "description": "Sources contributing this relationship.",
       "provenance": "extracted"
     },
     {
@@ -36,7 +32,48 @@
       "source": "Reactome",
       "scope": "Biochemical reactions in the human BioPAX export belonging to Signaling Pathways (R-HSA-162582), Immune System (R-HSA-168256), or Diseases of signal transduction by growth factor receptors and second messengers (R-HSA-5663202), including descendant pathways. Degradation and template reactions are excluded.",
       "description": "Small-molecule inputs and outputs are represented by existing parent-normalised Compound nodes using ChEBI or PubChem Compound identifiers. Unresolved molecules and molecules referenced only by Guide to Pharmacology identifiers are excluded. Sets of alternative small molecules are not expanded and produce no participation edges. Multiple inputs or outputs resolving to the same compound and reaction share one relationship. Input/output role and stoichiometry are not stored.",
-      "properties": []
+      "properties": [
+        {
+          "name": "version",
+          "type": "integer",
+          "description": "Reactome release number associated with the relationship.",
+          "provenance": "extracted"
+        }
+      ]
+    },
+    {
+      "source": "kegg",
+      "scope": "Compounds present in SPOKE that appear in KEGG REACTION equations. Glycans and unresolved participants are excluded; generic participants are included only when they resolve to a Compound. Omitted participants remain visible in the reaction equation text.",
+      "description": "KEGG equations are written as reversible. Left and right indicate only the written equation sides, not consumption or production in a cell. Compounds generally represent parent-normalised molecules; compounds matched through KEGG cross-references need not be parent-normalised. Multiple terms resolving to the same compound share a relationship. Transport side annotations are not retained.",
+      "properties": [
+        {
+          "name": "kegg_side",
+          "type": "string",
+          "description": "Side or sides of the written KEGG equation on which the compound appears; this does not indicate physiological direction.",
+          "provenance": "extracted",
+          "notes": "\"left\", \"right\", \"both\""
+        },
+        {
+          "name": "kegg_stoichiometry",
+          "type": "list of integers",
+          "description": "Integer equation coefficients for the compound on its recorded sides. Omitted if any participating side has symbolic coefficients or polymer-length annotations, or multiple terms resolving to the same compound.",
+          "provenance": "extracted",
+          "notes": "[left], [right], or [left, right], always in that order"
+        }
+      ]
+    },
+    {
+      "source": "metacyc (ported from SPOKE production)",
+      "scope": "MetaCyc compound participation preserved in the frozen 2026-11-25 SPOKE production snapshot. Only links to Compound nodes present in SPOKE are included. Participant coverage is incomplete because the legacy data omitted unresolved compounds; missing participants are not reconstructed.",
+      "description": "Records whether the legacy data labelled a compound consumed, produced, or both. These labels cannot be assumed to reflect physiological direction. Reactions shown equivalent to KEGG by identical Rhea master-reaction sets share KEGG Reaction nodes, so a relationship can carry both KEGG and MetaCyc evidence. Other MetaCyc reactions retain separate Reaction nodes.",
+      "properties": [
+        {
+          "name": "metacyc_side",
+          "type": "string, one of `consumes` / `produces` / `both`",
+          "description": "Consumption/production label preserved from the MetaCyc snapshot. The value combines all MetaCyc reactions contributing to this Compound\u2013Reaction pair: consumed only, produced only, or both.",
+          "provenance": "extracted"
+        }
+      ]
     }
   ]
 }

@@ -31,7 +31,7 @@
     {
       "source": "HPA",
       "scope": "Single-cell RNA expression in normal human tissues, limited to cell type enriched, cell type enhanced and group enriched classifications. Low cell type specificity and not detected classifications are excluded.",
-      "description": "Reports HPA gene specificity and breadth of detection for Cell Ontology cell types. A specificity score is supplied only for cell type enriched and group enriched genes. Ambiguous cell type names can resolve to a more general cell type, an accepted limitation of the source mapping.",
+      "description": "Reports HPA gene specificity and breadth of detection for Cell Ontology cell types. A specificity score is supplied only for cell type enriched and group enriched genes. Organ-specific cell type assessments are not generalized to an organ-independent class. An assessment on a broader cell type through a developmental-stage group means the gene is specific to every stage HPA measured for that cell type. Pooled clusters of distinct cell types and catch-all groupings are excluded.",
       "properties": [
         {
           "name": "group",
@@ -49,12 +49,13 @@
           "name": "specificity_score",
           "type": "integer",
           "description": "HPA single-cell-type specificity score, present only for the enriched classifications.",
-          "provenance": "extracted"
+          "provenance": "extracted",
+          "notes": "Omit the property entirely when the source field is empty."
         },
         {
           "name": "specific_ncpm",
           "type": "string",
-          "description": "Original HPA cell type name and expression value, including its separator, retained verbatim.",
+          "description": "Original HPA cell type name and expression value, including its separator, retained verbatim. When multiple source items support the same gene–cell-type relationship, this value and nCPM come from the item with the highest nCPM.",
           "provenance": "extracted"
         },
         {
@@ -93,7 +94,7 @@
     {
       "source": "Allen HMBA Basal Ganglia",
       "scope": "Cell Ontology Group-level types in HMBA basal ganglia consensus taxonomy CCN20250428, using human cells only. Macaque and marmoset cells are excluded; Groups without human clusters have no expression relationships.",
-      "description": "Identifies genes up-regulated in a Group relative to all other human basal ganglia clusters. Allen differential-expression criteria use a two-sided Welch t-test with Holm–Bonferroni correction (p < 0.01), penetrance > 0.5, relative penetrance difference > 0.7 and log2 fold change > 1. When fewer than 30 genes fully pass, approximate penetrance admits nearby candidates satisfying p < 0.01, penetrance > 0.1, relative penetrance difference > 0.1 and log2 fold change > 0.8. This evidence concerns the basal ganglia, rather than whole-brain specificity. Absence of an edge does not mean lack of expression. Relationships apply directly to Groups and are not inherited by their ontology parents.",
+      "description": "Identifies genes up-regulated in a Group relative to all other human basal ganglia clusters, including those whose Groups are outside the represented taxonomy scope. Allen differential-expression criteria use a two-sided Welch t-test with Holm–Bonferroni correction (p < 0.01), penetrance > 0.5, relative penetrance difference > 0.7 and log2 fold change > 1. When fewer than 30 genes fully pass, approximate penetrance admits nearby candidates satisfying p < 0.01, penetrance > 0.1, relative penetrance difference > 0.1 and log2 fold change > 0.8. This evidence concerns the basal ganglia, rather than whole-brain specificity. Absence of an edge does not mean lack of expression. Relationships apply directly to Groups and are not inherited by their ontology parents.",
       "properties": [
         {
           "name": "hmba_group",

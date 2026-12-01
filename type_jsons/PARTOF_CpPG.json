@@ -35,7 +35,7 @@
     {
       "source": "Reactome",
       "scope": "Human BioPAX data within Signaling Pathways (R-HSA-162582), Immune System (R-HSA-168256), and Diseases of signal transduction by growth factor receptors and second messengers (R-HSA-5663202), including descendant pathways. Complexes include those reached from event participants, catalysts, regulators and active units, and recursively through complex components and entity sets.",
-      "description": "Small-molecule components are linked to existing SPOKE compounds using ChEBI or PubChem Compound identifiers, normalized to the parent compound. Unresolved components and ligands with only Guide to Pharmacology identifiers are absent. Distinct compartment and modification forms of complexes remain separate PwGroups. Set members are never linked to their set, and stoichiometry is not represented.",
+      "description": "Small-molecule components are represented by existing SPOKE compounds normalized to the parent compound, with ChEBI or PubChem Compound identifiers. Components without a resolved compound and ligands identified only by Guide to Pharmacology are absent. Distinct compartment and modification forms of complexes remain separate PwGroups. Set members are never linked to their set, and stoichiometry is not represented.",
       "properties": []
     }
   ]

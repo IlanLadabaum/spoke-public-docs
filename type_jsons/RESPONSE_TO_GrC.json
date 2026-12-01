@@ -1,0 +1,131 @@
+{
+  "type": "RESPONSE_TO_GrC",
+  "kind": "edge",
+  "endpoints": {
+    "from": "Gene",
+    "to": "Compound",
+    "direction": "directed"
+  },
+  "description": "An alteration in a gene, described by a CIViC molecular profile, is supported by curated clinical or preclinical evidence as predicting sensitivity or response to a drug. This relationship does not assert that the drug targets the gene. Evidence for a gene\u2013drug pair is pooled across variants and diseases; interpretation requires the individual evidence items.",
+  "sources": [
+    "CIViC"
+  ],
+  "common_properties": [
+    {
+      "name": "sources",
+      "type": "list of strings",
+      "description": "Sources contributing this relationship.",
+      "provenance": "extracted",
+      "notes": "Never null; [\"CIViC\"]."
+    },
+    {
+      "name": "last_updated",
+      "type": "datetime",
+      "description": "Date and time the relationship was last changed.",
+      "provenance": "extracted",
+      "notes": "Never null."
+    }
+  ],
+  "curator_notes": null,
+  "source_contributions": [
+    {
+      "source": "CIViC",
+      "homepage": "https://civicdb.org",
+      "scope": "Expert-curated, editor-accepted Predictive evidence with direction Supports and significance Sensitivity/Response. Flagged evidence and evidence lacking a Disease Ontology identifier are included. Does Not Support evidence, including null or inconclusive findings, is excluded; supporting items remain represented even where CIViC also contains null findings. Gene-feature variants are included; fusion components, non-gene factors, genes under NOT and Wildtype terms are excluded. Only genes and drugs represented by Gene and Compound endpoints are covered. Drug classes, non-drug treatments and acronym regimens without named components are excluded.",
+      "description": "Each relationship collects one aligned entry per evidence item. Every eligible gene in a multi-gene profile receives the evidence, including AND profiles: the full molecular profile must be consulted for co-requirements. Each drug in a multi-drug item has its own relationship. Combination evidence must be interpreted with combination_therapies and does not establish a response to the individual drug alone. Named-component regimens can contribute to each named drug. Salt forms can share the parent-drug Compound; a therapy can also be represented by multiple appropriate Compound endpoints.",
+      "properties": [
+        {
+          "name": "variants",
+          "type": "list of strings",
+          "description": "Variants of this gene in the molecular profile.",
+          "provenance": "extracted",
+          "notes": "Index-aligned across all per-evidence lists: position i in every list describes the same evidence item. Items are ordered by CIViC evidence ID, ascending numeric. Missing values are the literal string \"NaN\"; a property is omitted if every slot is \"NaN\". Numbers are stored as strings. Several variants of this gene in one profile are \";\"-joined in variant-ID order."
+        },
+        {
+          "name": "molecular_profiles",
+          "type": "list of strings",
+          "description": "Full molecular profile, preserving the logical combination of variants.",
+          "provenance": "extracted",
+          "notes": "Index-aligned across all per-evidence lists: position i in every list describes the same evidence item. Items are ordered by CIViC evidence ID, ascending numeric. Missing values are the literal string \"NaN\"; a property is omitted if every slot is \"NaN\". Numbers are stored as strings."
+        },
+        {
+          "name": "diseases",
+          "type": "list of strings",
+          "description": "Disease name for the evidence item.",
+          "provenance": "extracted",
+          "notes": "Index-aligned across all per-evidence lists: position i in every list describes the same evidence item. Items are ordered by CIViC evidence ID, ascending numeric. Missing values are the literal string \"NaN\"; a property is omitted if every slot is \"NaN\". Numbers are stored as strings."
+        },
+        {
+          "name": "disease_ids",
+          "type": "list of strings",
+          "description": "Disease Ontology identifier for the evidence item.",
+          "provenance": "extracted",
+          "notes": "Index-aligned across all per-evidence lists: position i in every list describes the same evidence item. Items are ordered by CIViC evidence ID, ascending numeric. Missing values are the literal string \"NaN\"; a property is omitted if every slot is \"NaN\". Numbers are stored as strings. Full CURIE \"DOID:<doid>\". Property only; no Disease link, including when no corresponding Disease node exists."
+        },
+        {
+          "name": "evidence_levels",
+          "type": "list of strings",
+          "description": "CIViC evidence level classifying study type.",
+          "provenance": "extracted",
+          "notes": "Index-aligned across all per-evidence lists: position i in every list describes the same evidence item. Items are ordered by CIViC evidence ID, ascending numeric. Missing values are the literal string \"NaN\"; a property is omitted if every slot is \"NaN\". Numbers are stored as strings. One of \"A\"\u2026\"E\"."
+        },
+        {
+          "name": "ratings",
+          "type": "list of strings",
+          "description": "CIViC curator rating; the rating is largely subjective.",
+          "provenance": "extracted",
+          "notes": "Index-aligned across all per-evidence lists: position i in every list describes the same evidence item. Items are ordered by CIViC evidence ID, ascending numeric. Missing values are the literal string \"NaN\"; a property is omitted if every slot is \"NaN\". Numbers are stored as strings. \"1\"\u2026\"5\"."
+        },
+        {
+          "name": "pubmed_ids",
+          "type": "list of strings",
+          "description": "PubMed identifier of the supporting publication.",
+          "provenance": "extracted",
+          "notes": "Index-aligned across all per-evidence lists: position i in every list describes the same evidence item. Items are ordered by CIViC evidence ID, ascending numeric. Missing values are the literal string \"NaN\"; a property is omitted if every slot is \"NaN\". Numbers are stored as strings. \"NaN\" when no PubMed ID, including ASCO/ASH abstract rows; their DOI is not stored here."
+        },
+        {
+          "name": "urls",
+          "type": "list of strings",
+          "description": "Link to the CIViC evidence page.",
+          "provenance": "extracted",
+          "notes": "Index-aligned across all per-evidence lists: position i in every list describes the same evidence item. Items are ordered by CIViC evidence ID, ascending numeric. Missing values are the literal string \"NaN\"; a property is omitted if every slot is \"NaN\". Numbers are stored as strings."
+        },
+        {
+          "name": "nct_ids",
+          "type": "list of strings",
+          "description": "Clinical trial identifiers associated with the evidence item.",
+          "provenance": "extracted",
+          "notes": "Index-aligned across all per-evidence lists: position i in every list describes the same evidence item. Items are ordered by CIViC evidence ID, ascending numeric. Missing values are the literal string \"NaN\"; a property is omitted if every slot is \"NaN\". Numbers are stored as strings. Several trials for one row are \";\"-joined in one slot."
+        },
+        {
+          "name": "therapy_interaction_types",
+          "type": "list of strings",
+          "description": "How the therapies in the evidence item were used together.",
+          "provenance": "extracted",
+          "notes": "Index-aligned across all per-evidence lists: position i in every list describes the same evidence item. Items are ordered by CIViC evidence ID, ascending numeric. Missing values are the literal string \"NaN\"; a property is omitted if every slot is \"NaN\". Numbers are stored as strings. Verbatim \"Combination\" / \"Substitutes\" / \"Sequential\"; \"NaN\" for single-therapy rows."
+        },
+        {
+          "name": "combination_therapies",
+          "type": "list of strings",
+          "description": "All therapy names in a Combination evidence item, including therapies without a Compound endpoint.",
+          "provenance": "extracted",
+          "notes": "Index-aligned across all per-evidence lists: position i in every list describes the same evidence item. Items are ordered by CIViC evidence ID, ascending numeric. Missing values are the literal string \"NaN\"; a property is omitted if every slot is \"NaN\". Numbers are stored as strings. \";\"-joined in CIViC\u2019s listed order; \"NaN\" for non-Combination rows."
+        },
+        {
+          "name": "last_review_dates",
+          "type": "list of strings",
+          "description": "CIViC evidence review date.",
+          "provenance": "extracted",
+          "notes": "Index-aligned across all per-evidence lists: position i in every list describes the same evidence item. Items are ordered by CIViC evidence ID, ascending numeric. Missing values are the literal string \"NaN\"; a property is omitted if every slot is \"NaN\". Numbers are stored as strings. ISO YYYY-MM-DD."
+        },
+        {
+          "name": "is_flagged",
+          "type": "list of strings",
+          "description": "Whether the evidence item is flagged for curator review.",
+          "provenance": "extracted",
+          "notes": "Index-aligned across all per-evidence lists: position i in every list describes the same evidence item. Items are ordered by CIViC evidence ID, ascending numeric. Missing values are the literal string \"NaN\"; a property is omitted if every slot is \"NaN\". Numbers are stored as strings. \"true\" / \"false\"."
+        }
+      ]
+    }
+  ]
+}

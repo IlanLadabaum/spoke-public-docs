@@ -4,23 +4,18 @@
   "endpoints": {
     "from": "Pathway",
     "to": "Pathway",
-    "direction": "child \u2192 parent"
+    "direction": "child → parent"
   },
-  "description": "Connects a child pathway to its parent in the Reactome pathway hierarchy. The selected hierarchy roots also connect to a synthetic Reactome root.",
+  "description": "Connects a child pathway or KEGG module/category to its direct parent in a source-specific hierarchy. Reactome hierarchy roots also connect to a synthetic Reactome root.",
   "sources": [
-    "Reactome"
+    "Reactome",
+    "kegg"
   ],
   "common_properties": [
     {
       "name": "sources",
       "type": "list of strings",
-      "description": "Data sources providing this relationship; Reactome.",
-      "provenance": "extracted"
-    },
-    {
-      "name": "version",
-      "type": "integer",
-      "description": "Reactome release number in which this relationship was last seen.",
+      "description": "Data sources providing this hierarchy relationship: Reactome or kegg.",
       "provenance": "extracted"
     },
     {
@@ -36,6 +31,20 @@
       "source": "Reactome",
       "scope": "Human BioPAX pathways within Signaling Pathways (R-HSA-162582; historically Signal Transduction), Immune System (R-HSA-168256), and Diseases of signal transduction by growth factor receptors and second messengers (R-HSA-5663202), including all descendant pathways.",
       "description": "Represents direct sub-pathway links where both child and parent are in scope. A pathway can have several parents. Links to parents outside these hierarchies are absent. The selected hierarchy roots each link to the synthetic Pathway reactome:root, which supplies a common ancestor and is not a source pathway.",
+      "properties": [
+        {
+          "name": "version",
+          "type": "integer",
+          "description": "Reactome release number of the source file.",
+          "notes": "Always present",
+          "provenance": "extracted"
+        }
+      ]
+    },
+    {
+      "source": "kegg",
+      "scope": "KEGG pathway modules and signature modules, with their top classes, classes and subclasses. Signature modules are gene sets marking traits such as drug resistance or pathogenicity.",
+      "description": "Links modules (level \"3\") to subclasses (level \"2\"), subclasses to classes (level \"1\"), and classes to top classes (level \"0\"). Top classes have no parent: the ko00002 hierarchy root is not represented. Modules absent from the hierarchy have no hierarchy edge; hierarchy leaves absent from the module list are not represented.",
       "properties": []
     }
   ]

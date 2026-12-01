@@ -35,7 +35,7 @@
     {
       "source": "Reactome",
       "scope": "Biochemical reactions in the human BioPAX export within Signaling Pathways (R-HSA-162582), Immune System (R-HSA-168256), and Diseases of signal transduction by growth factor receptors and second messengers (R-HSA-5663202), including their descendant pathways. Only proteins with a UniProt reference matching an existing SPOKE Protein are represented. Protein sets are not expanded into member participation.",
-      "description": "Protein participation is represented at the base UniProt accession: isoforms, modification states and cellular compartments share the same Protein endpoint. A protein appearing on both reaction sides has a single participation relationship. Isoform accessions are retained when supplied by Reactome.",
+      "description": "Protein participation is represented at the base UniProt accession: isoforms, modification states and cellular compartments share the same Protein endpoint. A protein appearing on both reaction sides has a single participation relationship. Isoform accessions are retained when supplied by Reactome. Participation does not record stoichiometry.",
       "properties": [
         {
           "name": "reactome_isoform_accessions",

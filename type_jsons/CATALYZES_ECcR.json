@@ -1,0 +1,43 @@
+{
+  "type": "CATALYZES_ECcR",
+  "kind": "edge",
+  "endpoints": {
+    "from": "EC",
+    "to": "Reaction",
+    "direction": "directed"
+  },
+  "description": "An enzyme class (EC number) catalyzes a biochemical reaction. The relationship is contributed by KEGG reaction\u2013EC links and by MetaCyc catalysis links preserved in a snapshot of SPOKE production.",
+  "sources": [
+    "kegg",
+    "metacyc (ported from SPOKE production)"
+  ],
+  "common_properties": [
+    {
+      "name": "sources",
+      "type": "list of strings",
+      "description": "Sources contributing the enzyme class\u2013reaction relationship.",
+      "provenance": "extracted"
+    },
+    {
+      "name": "last_updated",
+      "type": "datetime",
+      "description": "Time the relationship was created or last changed.",
+      "provenance": "extracted"
+    }
+  ],
+  "curator_notes": null,
+  "source_contributions": [
+    {
+      "source": "kegg",
+      "scope": "KEGG reactions represented in SPOKE and linked to existing EC nodes; obsolete EC nodes are included when linked by KEGG.",
+      "description": "KEGG reaction\u2013EC links identify enzyme classes that catalyze each reaction. A reaction can have several EC numbers.",
+      "properties": []
+    },
+    {
+      "source": "metacyc (ported from SPOKE production)",
+      "scope": "MetaCyc catalysis relationships from the frozen SPOKE production export of 2026-11-25, restricted to existing EC endpoints, including obsolete EC nodes and partial EC numbers.",
+      "description": "These relationships preserve MetaCyc enzyme class\u2013reaction links from the snapshot. Reactions considered equivalent to KEGG reactions by identical Rhea master-reaction sets share the KEGG Reaction node, ignoring direction variants; their catalysis links may therefore carry both source labels. Other MetaCyc reactions have their own Reaction nodes.",
+      "properties": []
+    }
+  ]
+}

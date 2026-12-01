@@ -6,21 +6,17 @@
     "to": "Pathway",
     "direction": "(Reaction)-[:PARTOF_RpPW]->(Pathway)"
   },
-  "description": "A biochemical reaction is a directly listed component of a Reactome pathway. Membership is recorded for each pathway that directly contains the reaction; ancestor pathway memberships are not asserted.",
+  "description": "A reaction belongs to a pathway or functional module, as recorded by Reactome, KEGG, or the MetaCyc content ported from SPOKE production. Source-specific membership scopes differ.",
   "sources": [
-    "Reactome"
+    "Reactome",
+    "kegg",
+    "metacyc (ported from SPOKE production)"
   ],
   "common_properties": [
     {
       "name": "sources",
       "type": "list of strings",
-      "description": "Data sources contributing this relationship; Reactome.",
-      "provenance": "extracted"
-    },
-    {
-      "name": "version",
-      "type": "integer",
-      "description": "Reactome release number in which this relationship was last seen.",
+      "description": "Data sources contributing this relationship.",
       "provenance": "extracted"
     },
     {
@@ -36,6 +32,25 @@
       "source": "Reactome",
       "scope": "Biochemical reactions directly contained in pathways within the human Reactome BioPAX hierarchies rooted at R-HSA-162582 (Signaling Pathways, historically Signal Transduction), R-HSA-168256 (Immune System), and R-HSA-5663202 (Diseases of signal transduction by growth factor receptors and second messengers), including their descendant pathways. Memberships in out-of-scope pathways are excluded.",
       "description": "Direct reaction membership follows Reactome pathway components. Degradation and TemplateReaction events are excluded.",
+      "properties": [
+        {
+          "name": "version",
+          "type": "integer",
+          "description": "Reactome release number in which this relationship was last seen.",
+          "provenance": "extracted"
+        }
+      ]
+    },
+    {
+      "source": "kegg",
+      "scope": "KEGG reactions assigned to KEGG pathway modules (level 3). Signature modules have no reaction links in this source. Links require both the reaction and module to be present.",
+      "description": "Membership is direct to a module and is not propagated to ancestor categories. Reaction direction within a module is not recorded.",
+      "properties": []
+    },
+    {
+      "source": "metacyc (ported from SPOKE production)",
+      "scope": "MetaCyc reaction\u2013pathway memberships from a one-time SPOKE production snapshot dated 2026-11-25; pathways have metacyc: identifiers. Memberships with missing KEGG reaction endpoints or blank pathway identifiers are excluded.",
+      "description": "A member reaction may have its own MetaCyc node or be represented by KEGG reactions that Rhea identifies as equivalent, ignoring reaction direction differences. Historical memberships already attached to KEGG reactions are also retained, including those whose equivalence Rhea does not support; the original MetaCyc reaction behind those memberships is not recorded.",
       "properties": []
     }
   ]

@@ -6,7 +6,7 @@
     "to": "Reaction",
     "direction": "directed"
   },
-  "description": "A Reactome pathway group takes part in a biochemical reaction as an input, an output, or both. The edge does not distinguish these roles. Catalysts, regulators and active units do not contribute participation edges.",
+  "description": "A Reactome pathway group takes part in a biochemical reaction as an input, an output, or both. The relationship does not distinguish these roles. Catalysts, regulators and active units do not contribute participation edges.",
   "sources": [
     "Reactome"
   ],
@@ -34,8 +34,8 @@
   "source_contributions": [
     {
       "source": "Reactome",
-      "scope": "Biochemical reactions in the Signaling Pathways (R-HSA-162582), Immune System (R-HSA-168256), and Diseases of signal transduction by growth factor receptors and second messengers (R-HSA-5663202) hierarchies, including their descendant pathways, from the human BioPAX export. Degradation and template-reaction events are excluded.",
-      "description": "Pathway groups represent Reactome complexes, with separate groups for each cellular compartment and modification state, and Complex-typed sets of alternative complexes. A set participates as a single group; participation is not asserted for its individual members. Each group\u2013reaction pair has one participation edge, including when the group occurs on both sides of the reaction. No stoichiometry is recorded.",
+      "scope": "Biochemical reactions in the Signaling Pathways (R-HSA-162582), Immune System (R-HSA-168256), and Diseases of signal transduction by growth factor receptors and second messengers (R-HSA-5663202) hierarchies and their descendant pathways, from the human BioPAX export. Degradation and template-reaction events are excluded.",
+      "description": "Pathway groups represent Reactome complexes, with separate groups for each cellular compartment and modification state, and Complex-typed sets of alternative complexes. A set participates as a single group; participation is not asserted for its individual members. Each group–reaction pair has one participation edge, including when the group occurs on both sides of the reaction. No stoichiometry is recorded.",
       "properties": []
     }
   ]

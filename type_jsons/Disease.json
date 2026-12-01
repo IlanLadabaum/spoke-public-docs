@@ -1,0 +1,91 @@
+{
+  "type": "Disease",
+  "kind": "node",
+  "description": "A human disease drawn from two disease ontologies used together: the Mondo Disease Ontology (MONDO) as the primary source and the Human Disease Ontology (DOID) as the secondary source. A disease known to both ontologies is a single node that records both IDs. Where one MONDO disease corresponds to several more specific DOID diseases, the DOID diseases are kept as separate nodes so no detail is lost. Diseases known to only one ontology are also included. Name, definition and synonyms come from whichever ontology's ID identifies the node; cross-references from both ontologies are combined. Obsolete MONDO classes and obsolete DOID terms are not represented. A small number of cross-references judged by the SPOKE team not to be true equivalents of a disease are removed.",
+  "sources": [
+    "Mondo Disease Ontology (MONDO)",
+    "Human Disease Ontology (DOID)"
+  ],
+  "common_properties": [
+    {
+      "name": "identifier",
+      "type": "string (CURIE)",
+      "description": "The node's MONDO or DOID ID as a full prefixed CURIE (e.g. MONDO:0005148 or DOID:9352). It is the MONDO ID when the disease has a one-to-one MONDO–DOID match or is known only to MONDO, and the DOID ID when the disease is one of several DOID terms sharing a single MONDO class or is known only to DOID.",
+      "notes": "Always present. Not stable across graph releases: recomputed every run, so it can change (e.g. from a DOID to a MONDO ID) when ontology support or matching changes. Use mondo_id or do_id to look up a disease by ontology ID.",
+      "provenance": "extracted"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Disease name from the ontology whose ID is the node's identifier.",
+      "notes": "Always present",
+      "provenance": "extracted"
+    },
+    {
+      "name": "def",
+      "type": "string",
+      "description": "Textual definition of the disease from the ontology whose ID is the node's identifier.",
+      "notes": "Omitted when the identifier source has no definition (never stored as null or empty)",
+      "provenance": "extracted"
+    },
+    {
+      "name": "synonyms",
+      "type": "list of strings",
+      "description": "Exact synonyms of the disease from the ontology whose ID is the node's identifier. Related, narrow and broad synonyms are not included.",
+      "notes": "Omitted when there are none. Exact duplicates removed; stored sorted.",
+      "provenance": "extracted"
+    },
+    {
+      "name": "xref",
+      "type": "list of strings",
+      "description": "Cross-references to equivalent entries in other vocabularies (e.g. OMIM, UMLS, NCIT, Orphanet, MESH, ICD10CM), combined from MONDO and DOID. From MONDO, only cross-references MONDO marks as exact equivalents are included. Prefixes follow MONDO's style (e.g. DOID's MIM:, UMLS_CUI:, NCI:, ORDO: and SNOMEDCT_US_<date>: become OMIM:, UMLS:, NCIT:, Orphanet: and SCTID:). Also lists the node's other-ontology MONDO or DOID ID. Where several DOID-identified nodes share one MONDO class, the class's cross-references are assigned to one place rather than copied to every node, and each such node lists the shared MONDO class ID.",
+      "notes": "Omitted when empty. Never contains the node's own identifier. To find a node by MONDO or DOID ID, use mondo_id / do_id rather than searching xref, since a MONDO: or DOID: entry can appear on several nodes. ICD11: (ICD-11 MMS codes) and icd11.foundation: (ICD-11 foundation IDs) are different ID systems and stay separate, as do ICD10CM: and ICD10WHO:.",
+      "provenance": "extracted"
+    },
+    {
+      "name": "sources",
+      "type": "list of strings",
+      "description": "Which ontologies support this disease: \"mondo\" when supported by MONDO, \"disease_ontology\" when supported by DOID.",
+      "notes": "Never null; stored in the fixed order [\"mondo\", \"disease_ontology\"] (whichever apply)",
+      "provenance": "extracted"
+    },
+    {
+      "name": "last_updated",
+      "type": "datetime",
+      "description": "When this disease node was last created or updated.",
+      "notes": "Never null",
+      "provenance": "extracted"
+    }
+  ],
+  "curator_notes": null,
+  "source_contributions": [
+    {
+      "source": "Mondo Disease Ontology (MONDO)",
+      "scope": "Non-obsolete MONDO classes with a MONDO identifier, excluding non-human animal disease (MONDO:0005583) and its descendants. A class is included if it falls under disease (MONDO:0000001) or injury (MONDO:0021178), or if it falls under neither disease susceptibility (MONDO:0042489) nor disease characteristic (MONDO:0021125); classes reachable only through the susceptibility or characteristic branches are excluded. MONDO subset tags play no role in scope. MONDO's non-hierarchy relationships (gene, location, feature, etc.) are not represented.",
+      "description": "Primary disease source. A MONDO class with one DOID equivalent becomes a single node identified by its MONDO ID; a MONDO class with no DOID equivalent becomes a MONDO-only node. Equivalence to DOID is taken from MONDO's own exact-equivalence cross-references.",
+      "properties": [
+        {
+          "name": "mondo_id",
+          "type": "string (CURIE)",
+          "description": "ID of the MONDO class supporting this disease (e.g. MONDO:0005148). A lookup by MONDO ID through this property returns the class's representative node.",
+          "notes": "Present if and only if this node is the representative of its MONDO class: every MONDO-supported node outside split groups, plus the representative member of each split class. Present even when it equals identifier. A MONDO ID is the mondo_id of exactly one node, except where a split class has no single representative and several top nodes carry it.",
+          "provenance": "extracted"
+        }
+      ]
+    },
+    {
+      "source": "Human Disease Ontology (DOID)",
+      "scope": "All non-obsolete DOID terms with a DOID: identifier; no branch exclusions.",
+      "description": "Secondary disease source, used for enrichment and wherever MONDO lacks a disease. A DOID term with no in-scope MONDO equivalent becomes a DOID-only node identified by its DOID ID. When one MONDO class corresponds to several DOID terms, each DOID term is kept as its own node, identified by its DOID ID, preserving distinctions DOID makes.",
+      "properties": [
+        {
+          "name": "do_id",
+          "type": "string (CURIE)",
+          "description": "ID of the DOID term supporting this disease (e.g. DOID:9352). A lookup by DOID ID through this property returns the term's single representative node.",
+          "notes": "Present if and only if this node is the representative of its DOID term, including every DOID-supported node outside reverse split groups and every split-group member. Present even when it equals identifier.",
+          "provenance": "extracted"
+        }
+      ]
+    }
+  ]
+}

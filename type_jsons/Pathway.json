@@ -1,29 +1,31 @@
 {
   "type": "Pathway",
   "kind": "node",
-  "description": "A named, curated biological pathway. Coverage combines human pathways from WikiPathways, Reactome and PID pathways supplied through PathwayCommons, and direct Reactome pathway hierarchies for signaling, immunity and diseases of signal transduction. Reactome pathways can be supported by both PathwayCommons and Reactome. A manually curated Reactome root groups the directly represented Reactome hierarchies.",
+  "description": "A biological pathway or pathway classification concept. Coverage combines human WikiPathways and PathwayCommons pathways, selected direct Reactome pathway hierarchies, KEGG functional modules and their classification categories, and MetaCyc metabolic pathways preserved from a SPOKE production snapshot. Reactome pathways can be supported by both PathwayCommons and Reactome; a manually curated Reactome root groups the directly represented Reactome hierarchies.",
   "sources": [
     "WikiPathways",
     "PathwayCommons",
-    "Reactome"
+    "Reactome",
+    "kegg",
+    "metacyc (ported from SPOKE production)"
   ],
   "common_properties": [
     {
       "name": "identifier",
       "type": "string (CURIE)",
-      "description": "Pathway identifier: a WikiPathways CURIE such as wikipathways:WP100, an upstream pathway CURIE supplied by PathwayCommons, or a Reactome CURIE such as reactome:R-HSA-389357. The synthetic root is reactome:root.",
+      "description": "Pathway identifier: a WikiPathways CURIE such as wikipathways:WP100, an upstream pathway CURIE supplied by PathwayCommons, a Reactome CURIE such as reactome:R-HSA-389357, a KEGG module CURIE such as kegg.module:M00001, a KEGG category identifier such as kegg.module_category:Carbohydrate metabolism - 1, or a MetaCyc frame identifier such as metacyc:PWY-6049. The synthetic Reactome root is reactome:root.",
       "provenance": "extracted"
     },
     {
       "name": "name",
       "type": "string",
-      "description": "Pathway name. For pathways supported directly by Reactome, this is the Reactome display name, or the bare stable identifier when a display name is absent. The manually curated root is named Reactome root.",
+      "description": "Pathway, module or classification-category name. Direct Reactome pathways use the Reactome display name, or the bare stable identifier when a display name is absent. The manually curated root is named Reactome root. MetaCyc pathways retain their snapshot names.",
       "provenance": "extracted"
     },
     {
       "name": "sources",
       "type": "list of strings",
-      "description": "Sources contributing the pathway: WikiPathways, PathwayCommons, Reactome, or the supported combination of PathwayCommons and Reactome.",
+      "description": "Sources contributing the pathway concept. Reactome pathways may carry both PathwayCommons and Reactome; the MetaCyc label identifies content preserved from SPOKE production.",
       "provenance": "extracted"
     },
     {
@@ -73,6 +75,25 @@
           "notes": "Omitted when empty (never stored as an empty list)"
         }
       ]
+    },
+    {
+      "source": "kegg",
+      "scope": "KEGG MODULE pathway modules, signature modules and the three levels of categories in their classification hierarchy. The ko00002 hierarchy root is not represented.",
+      "description": "Pathway modules represent biochemical pathway units; signature modules are gene sets marking traits such as drug resistance or pathogenicity. Categories group modules by top class, class and subclass. Reaction membership is direct to modules; signature modules have no reaction links in this source, and reaction direction within a module is not represented. KEGG module and category concepts have distinct identifiers from other sources.",
+      "properties": [
+        {
+          "name": "level",
+          "type": "string",
+          "description": "For KEGG, hierarchy depth: \"0\" top class, \"1\" class, \"2\" subclass and \"3\" module. This property also occurs on MetaCyc snapshot pathways, where \"3\" is retained legacy information rather than a KEGG classification assignment.",
+          "provenance": "extracted"
+        }
+      ]
+    },
+    {
+      "source": "metacyc (ported from SPOKE production)",
+      "scope": "MetaCyc metabolic pathways preserved from a static SPOKE production snapshot, including pathways without reaction links.",
+      "description": "Snapshot pathway names and reaction memberships are retained. These pathway concepts are distinct from KEGG, Reactome and WikiPathways pathways. The level property is the string \"3\" on these pathways, retained from the old graph; it placed MetaCyc pathways at KEGG-module depth. Some preserved memberships connect KEGG reactions to MetaCyc pathways; the original MetaCyc reaction behind those memberships is unavailable, and equivalence is not necessarily supported by Rhea.",
+      "properties": []
     }
   ]
 }

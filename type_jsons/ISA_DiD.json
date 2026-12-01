@@ -1,0 +1,45 @@
+{
+  "type": "ISA_DiD",
+  "kind": "edge",
+  "endpoints": {
+    "from": "Disease",
+    "to": "Disease",
+    "direction": "directed"
+  },
+  "description": "A directed disease subtype (is_a) relationship, from a more specific Disease (child) to a more general Disease (parent). The disease hierarchy combines two ontologies: it follows the Mondo Disease Ontology (MONDO) wherever MONDO covers both diseases, and uses the Human Disease Ontology (DOID) only where MONDO cannot. A disease may have multiple parents. There is at most one edge per child–parent pair, an edge supported by both ontologies lists both sources, and a disease is never linked to itself.",
+  "sources": [
+    "MONDO",
+    "DOID"
+  ],
+  "common_properties": [
+    {
+      "name": "sources",
+      "type": "list of strings",
+      "description": "The ontology or ontologies that support this subtype link: \"mondo\", \"disease_ontology\", or both.",
+      "notes": "Never null; fixed order [\"mondo\", \"disease_ontology\"] (whichever apply).",
+      "provenance": "extracted"
+    },
+    {
+      "name": "last_updated",
+      "type": "datetime",
+      "description": "Timestamp of the edge's creation or of the most recent change to its supporting sources.",
+      "notes": "Never null.",
+      "provenance": "extracted"
+    }
+  ],
+  "curator_notes": null,
+  "source_contributions": [
+    {
+      "source": "MONDO",
+      "scope": "is_a links between non-obsolete MONDO disease classes in SPOKE's Disease scope: classes under non-human animal disease are excluded, as are classes that fall only under the disease susceptibility or disease characteristic branches (classes also under disease or injury are kept). Links to parents outside this scope are not included.",
+      "description": "MONDO is the primary source of the disease hierarchy. MONDO's release is reasoned, so its is_a links include inferred parents as well as asserted ones. Where one MONDO disease corresponds to several more specific DOID diseases, those DOID diseases are kept as separate Disease nodes within the hierarchy. A small number of MONDO links judged erroneous by the SPOKE team are not included. MONDO's non-hierarchy relationships (e.g. gene, location, phenotype) are not represented by this edge type.",
+      "properties": []
+    },
+    {
+      "source": "DOID",
+      "scope": "is_a links between non-obsolete DOID terms, kept only where at least one end is a disease not covered by MONDO, where both ends are DOID subdivisions of the same MONDO disease, or where MONDO asserts the same direct link.",
+      "description": "DOID supplements the MONDO hierarchy for diseases MONDO does not cover and for DOID's finer subdivisions of a single MONDO disease. DOID links between two MONDO-covered diseases are not included when MONDO links them only indirectly, does not link them at all, or asserts the opposite direction (MONDO's direction is used). Most DOID links absent from MONDO point to inheritance-mode parents (such as autosomal recessive disease or autosomal dominant disease) or to syndrome parents, so such groupings are largely not represented by this edge type.",
+      "properties": []
+    }
+  ]
+}

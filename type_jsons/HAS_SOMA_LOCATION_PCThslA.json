@@ -1,0 +1,51 @@
+{
+  "type": "HAS_SOMA_LOCATION_PCThslA",
+  "kind": "edge",
+  "endpoints": {
+    "from": "ProvCellType",
+    "to": "Anatomy",
+    "direction": "directed"
+  },
+  "description": "A soma-location relationship from a provisional cell type to a broad basal ganglia region in which the cell type's cell bodies are found, with the curated share of the cell type's spatially mapped cells assigned to that region.",
+  "sources": [
+    "Allen HMBA Basal Ganglia"
+  ],
+  "common_properties": [
+    {
+      "name": "sources",
+      "type": "list of strings",
+      "description": "Sources supporting the soma-location relationship.",
+      "provenance": "extracted"
+    },
+    {
+      "name": "last_updated",
+      "type": "datetime",
+      "description": "Time the relationship was last updated.",
+      "provenance": "extracted"
+    }
+  ],
+  "curator_notes": null,
+  "source_contributions": [
+    {
+      "source": "Allen HMBA Basal Ganglia",
+      "scope": "Provisional, non-neuronal Group-level cell types (glial, immune and vascular) from the HMBA basal ganglia consensus primate taxonomy CCN20250428 that have curated soma-location annotations. Regions are broad basal ganglia regions: striatum, external and internal globus pallidus, substantia nigra and subthalamic nucleus. A cell type may be located in several regions; regions holding less than 0.1 of its cells are not listed.",
+      "description": "Curated soma locations published in the Basal Ganglia Ontology, used as published rather than recomputed. Assignments come from registering MERFISH spatial transcriptomics data to the Allen common coordinate framework at the level of broad regions, so registration can place cells in adjacent regions. The curated values resemble the non-human primate (macaque and marmoset) spatial data; human spatial localization was found to be much weaker.",
+      "properties": [
+        {
+          "name": "hmba_cell_ratio",
+          "type": "float",
+          "description": "Curated share of the cell type's spatially mapped cells assigned to this region. The publishers do not formally define the ratio; it is best interpreted as that fraction rounded to 0.1. The remainder of a cell type's cells lies outside named structures or in unlisted regions, so a cell type's ratios across regions sum to less than 1.",
+          "notes": "Required. Range 0.1–1.0 in steps of 0.1.",
+          "provenance": "extracted"
+        },
+        {
+          "name": "hmba_location_method",
+          "type": "string",
+          "description": "Spatial assay supporting the location assignment (e.g. \"MERFISH\").",
+          "notes": "Optional.",
+          "provenance": "extracted"
+        }
+      ]
+    }
+  ]
+}

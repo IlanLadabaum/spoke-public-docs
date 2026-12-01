@@ -1,39 +1,29 @@
 {
   "type": "Reaction",
   "kind": "node",
-  "description": "A curated Reactome biochemical reaction with inputs and outputs. A reaction directly contained in several pathways is represented by one node.",
+  "description": "A biochemical reaction represented by Reactome, KEGG REACTION, or MetaCyc content ported from SPOKE production. Reactome reactions have distinct Reactome identifiers. MetaCyc reactions equivalent to KEGG reactions according to Rhea share the KEGG reaction nodes; other MetaCyc reactions have their own identifiers.",
   "sources": [
-    "Reactome"
+    "Reactome",
+    "kegg",
+    "metacyc (ported from SPOKE production)"
   ],
   "common_properties": [
     {
       "name": "identifier",
       "type": "string (CURIE)",
-      "description": "Reactome stable ID prefixed with reactome:, for example reactome:R-HSA-389357.",
-      "provenance": "extracted"
-    },
-    {
-      "name": "reactome_id",
-      "type": "string",
-      "description": "Bare Reactome stable ID, for example R-HSA-389357.",
+      "description": "Reaction identifier: reactome:<stable ID>, kegg.reaction:<R id>, or metacyc:<frame id>. MetaCyc reactions sharing a KEGG node retain its KEGG identifier.",
       "provenance": "extracted"
     },
     {
       "name": "name",
       "type": "string",
-      "description": "Reactome display name; the bare stable ID is used when a display name is missing.",
-      "provenance": "extracted"
-    },
-    {
-      "name": "version",
-      "type": "integer",
-      "description": "Reactome release number in which the reaction was last seen.",
+      "description": "Reactome display name, with bare stable ID as fallback; first KEGG name, with its human-readable equation as fallback; or the bare MetaCyc frame ID for MetaCyc-only reactions.",
       "provenance": "extracted"
     },
     {
       "name": "sources",
       "type": "list of strings",
-      "description": "Data source contributing the reaction: Reactome.",
+      "description": "Sources contributing to the reaction: Reactome, kegg, and/or metacyc (ported from SPOKE production).",
       "provenance": "extracted"
     },
     {
@@ -47,15 +37,82 @@
   "source_contributions": [
     {
       "source": "Reactome",
-      "scope": "Biochemical reactions directly contained in the human Reactome pathway hierarchies rooted at R-HSA-162582 (Signaling Pathways, historically Signal Transduction), R-HSA-168256 (Immune System), and R-HSA-5663202 (Diseases of signal transduction by growth factor receptors and second messengers), including all descendant pathways. Degradation and template-reaction events are excluded.",
-      "description": "The source is the human BioPAX Level 3 export. Reaction membership connects a reaction to each pathway that directly contains it. Participant relationships represent inputs and outputs without distinguishing their roles; catalysts and regulators are excluded. Alternative entity sets are not expanded into their members. Summaries, literature references, cellular compartments, stoichiometry, EC numbers, catalysis and regulation relationships are not represented.",
+      "scope": "Biochemical reactions directly contained in the human BioPAX pathway hierarchies rooted at R-HSA-162582 (Signaling Pathways, historically Signal Transduction), R-HSA-168256 (Immune System), and R-HSA-5663202 (Diseases of signal transduction by growth factor receptors and second messengers), including descendant pathways. Degradation and template-reaction events are excluded.",
+      "description": "A reaction directly contained in several pathways is represented by one node. Reactome describes these biochemical reactions as left-to-right, but participant relationships do not distinguish inputs from outputs. Catalysis and regulation relationships are absent. Alternative entity sets are not expanded into members. Summaries, literature references, cellular compartments, stoichiometry, EC numbers and GO or Disease cross-references are not represented.",
       "properties": [
+        {
+          "name": "reactome_id",
+          "type": "string",
+          "description": "Bare Reactome stable ID, for example R-HSA-389357.",
+          "provenance": "extracted"
+        },
+        {
+          "name": "version",
+          "type": "integer",
+          "description": "Reactome release number from the source file.",
+          "provenance": "extracted"
+        },
         {
           "name": "synonyms",
           "type": "list of strings",
-          "description": "Reactome alternate names, excluding names equal to the display name without regard to case. Duplicate alternate names are compared without regard to case, retaining the first spelling.",
+          "description": "Alternate names from Reactome or additional KEGG names, excluding the main name and duplicates. Reactome comparisons ignore case. MetaCyc-only reactions have no alternate names in the export.",
           "provenance": "extracted",
           "notes": "Omitted when empty"
+        }
+      ]
+    },
+    {
+      "source": "kegg",
+      "scope": "KEGG REACTION entries with both a human-readable definition and a KEGG-identifier equation. Reaction classes (RC) and reaction modules (RM) are excluded.",
+      "description": "Equations preserve named participants and KEGG compound or glycan identifiers, including participants lacking compound links in SPOKE. All KEGG equations use <=>; their written side does not assert physiological reaction direction. Glycans and unresolved compounds lack participation links. Compound links generally refer to parent compounds, although some may refer to non-parent forms such as charged compounds. Enzyme-class links can include obsolete EC entries. Same-as entries remain separate reaction nodes.",
+      "properties": [
+        {
+          "name": "definition",
+          "type": "string",
+          "description": "Reaction equation with compound names.",
+          "provenance": "extracted",
+          "notes": "Multi-line values joined with a single space."
+        },
+        {
+          "name": "kegg_equation",
+          "type": "string",
+          "description": "Reaction equation with KEGG identifiers and coefficients, including symbolic stoichiometry.",
+          "provenance": "extracted",
+          "notes": "Multi-line values joined with a single space."
+        },
+        {
+          "name": "xrefs",
+          "type": "list of strings",
+          "description": "Rhea cross-references from KEGG, formatted RHEA:<number>.",
+          "provenance": "extracted",
+          "notes": "Omitted when no Rhea link"
+        },
+        {
+          "name": "kegg_same_as",
+          "type": "list of strings",
+          "description": "Other KEGG reaction entries described by KEGG as the same reaction, formatted kegg.reaction:<id>.",
+          "provenance": "extracted",
+          "notes": "Omitted when absent"
+        }
+      ]
+    },
+    {
+      "source": "metacyc (ported from SPOKE production)",
+      "scope": "MetaCyc-sourced reactions preserved in the SPOKE production snapshot of 2026-11-25, including reactions without any relationships. Reaction content is a static snapshot; equivalence and containment relationships use live Rhea cross-references.",
+      "description": "MetaCyc and KEGG reactions share a node only when their sets of Rhea master reactions are identical, ignoring directional variants. A MetaCyc reaction may be represented by several equivalent KEGG nodes. Other MetaCyc reactions remain separate; a KEGG mapping records a broader or narrower reaction relationship only when all overlapping KEGG candidates show containment consistently in the same direction. Partial or mixed overlaps have no mapping. Reactome reactions remain distinct. Compound participation is incomplete: the historical data can contain compounds on only one side, or none, and its consumed/produced labels do not establish physiological direction. Original MetaCyc reaction names were not preserved.",
+      "properties": [
+        {
+          "name": "kegg_id",
+          "type": "list of strings (CURIEs, `kegg.reaction:<id>`)",
+          "description": "KEGG reactions broader or narrower than a MetaCyc-only reaction according to Rhea master-reaction set containment. The property does not distinguish which direction of containment applies.",
+          "provenance": "extracted",
+          "notes": "Omitted when there is no qualifying KEGG reaction"
+        },
+        {
+          "name": "metacyc_id",
+          "type": "list of strings (CURIEs, `metacyc:<id>`)",
+          "description": "MetaCyc reaction identifiers represented by this KEGG reaction node through identical Rhea master-reaction sets.",
+          "provenance": "extracted"
         }
       ]
     }

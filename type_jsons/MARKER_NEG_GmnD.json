@@ -1,0 +1,49 @@
+{
+  "type": "MARKER_NEG_GmnD",
+  "kind": "edge",
+  "endpoints": {
+    "from": "Gene",
+    "to": "Disease",
+    "direction": "directed"
+  },
+  "description": "A human gene whose high expression is associated with an unfavorable prognosis (worse patient survival) in a cancer, according to the Human Protein Atlas (HPA) cancer prognostic results for TCGA cancer patient cohorts. Each relationship links one gene to the disease corresponding to one TCGA cancer cohort. Only results HPA classifies as prognostic unfavorable, either potential or validated, are included; results classified as unprognostic produce no relationship. Genes whose high expression is associated with a favorable prognosis are represented by the separate MARKER_POS_GmpD relationship.",
+  "sources": [
+    "HPA"
+  ],
+  "common_properties": [
+    {
+      "name": "p_value",
+      "type": "float",
+      "description": "HPA p-value for the association between the gene's expression and patient survival in the TCGA cohort for this cancer. Prognostic calls in the source have p ≤ 0.001, HPA's significance cutoff. A value of 0.0 means HPA reported a p-value of exactly zero.",
+      "provenance": "extracted"
+    },
+    {
+      "name": "evidence_level",
+      "type": "string",
+      "notes": "Controlled vocabulary: potential | validated",
+      "description": "Strength of HPA's prognostic call: validated means the result was significant in both the TCGA cohort and that cancer's independent validation cohort; potential means it was significant in the TCGA cohort only.",
+      "provenance": "extracted"
+    },
+    {
+      "name": "sources",
+      "type": "list of strings",
+      "description": "Data sources supporting this relationship; HPA contributes the value HPA.",
+      "provenance": "extracted"
+    },
+    {
+      "name": "last_updated",
+      "type": "datetime",
+      "description": "Timestamp when the relationship was created or its properties or source support changed.",
+      "provenance": "extracted"
+    }
+  ],
+  "curator_notes": null,
+  "source_contributions": [
+    {
+      "source": "HPA",
+      "scope": "HPA Cancer prognostics results from TCGA cancer patient cohorts with a potential or validated unfavorable prognostic call. Results from HPA's independent validation cohorts are not represented separately; they are reflected only through evidence_level, and only cancers with a validation cohort can have validated calls. The p-value is always the TCGA cohort's. Only genes and cancers with corresponding Gene and Disease nodes in SPOKE are represented. If different cohorts mapped to the same disease gave opposite-direction calls for a gene, the gene–disease pair can carry both this relationship and MARKER_POS_GmpD.",
+      "description": "HPA reports, for each human gene and each TCGA cancer cohort, whether the gene's expression level is statistically associated with patient survival. HPA supplies the unfavorable prognostic calls, their p-values and their potential or validated status.",
+      "properties": []
+    }
+  ]
+}

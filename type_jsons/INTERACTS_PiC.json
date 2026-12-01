@@ -1,0 +1,67 @@
+{
+  "type": "INTERACTS_PiC",
+  "kind": "edge",
+  "endpoints": {
+    "from": "Protein",
+    "to": "Compound",
+    "direction": "directed"
+  },
+  "description": "A protein–chemical association from STITCH 5.0, directed from the Protein to the Compound. STITCH integrates experimental data, pathway and drug–target databases, predictions and text mining into confidence scores for chemical–protein pairs. These edges represent scored associations rather than measured binding, and are kept separate from BINDS_CbP, whose sources assert binding. Each Protein–Compound pair has at most one relationship, carrying STITCH's five confidence scores on a 0–1 scale.",
+  "sources": [
+    "STITCH"
+  ],
+  "common_properties": [
+    {
+      "name": "sources",
+      "type": "list of strings",
+      "description": "Data sources contributing the association; STITCH is represented by the value \"STITCH\".",
+      "provenance": "extracted"
+    },
+    {
+      "name": "last_updated",
+      "type": "datetime",
+      "description": "Timestamp of creation or of a change to the association.",
+      "provenance": "extracted"
+    }
+  ],
+  "curator_notes": null,
+  "source_contributions": [
+    {
+      "source": "STITCH",
+      "scope": "STITCH 5.0 chemical–protein pairs with an overall confidence of at least 0.7 or an experimental score of at least 0.4. All organisms in STITCH that are represented in SPOKE are included, not only human. Each STITCH protein is matched to a UniProt protein of the same organism already in SPOKE; proteins that cannot be matched unambiguously are excluded. Each chemical is matched through its PubChem compound identifier to an existing SPOKE compound, with salts and charged forms mapped to the parent compound. STITCH mode-of-action data and ortholog-transferred links are not included.",
+      "description": "STITCH is a chemical–protein interaction network whose protein identifiers come from STRING v10. When several STITCH records (for example, stereo-specific and stereo-merged forms of the same chemical) describe the same Protein–Compound pair, the single record with the highest overall confidence is kept, so all five scores on an edge come from the same STITCH record. A score of 0 is stored as 0.0 rather than omitted.",
+      "properties": [
+        {
+          "name": "stitch_overall_confidence",
+          "type": "float (0–1)",
+          "description": "STITCH combined confidence score for the chemical–protein pair, scaled to 0–1 (higher = more confident).",
+          "provenance": "extracted"
+        },
+        {
+          "name": "stitch_experimental",
+          "type": "float (0–1)",
+          "description": "STITCH experimental-evidence score for the pair, scaled to 0–1.",
+          "provenance": "extracted"
+        },
+        {
+          "name": "stitch_prediction",
+          "type": "float (0–1)",
+          "description": "STITCH prediction score for the pair, scaled to 0–1.",
+          "provenance": "extracted"
+        },
+        {
+          "name": "stitch_database",
+          "type": "float (0–1)",
+          "description": "STITCH score from pathway and drug–target databases for the pair, scaled to 0–1.",
+          "provenance": "extracted"
+        },
+        {
+          "name": "stitch_textmining",
+          "type": "float (0–1)",
+          "description": "STITCH text-mining score for the pair, scaled to 0–1.",
+          "provenance": "extracted"
+        }
+      ]
+    }
+  ]
+}

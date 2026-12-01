@@ -66,8 +66,8 @@
   "source_contributions": [
     {
       "source": "Allen HMBA Basal Ganglia",
-      "scope": "Provisional, non-neuronal Group-level terms of the HMBA Basal Ganglia Consensus Taxonomy CCN20250428, as represented in the Basal Ganglia Ontology. Higher taxonomy levels and species-specific Clusters are excluded.",
-      "description": "Includes glial, immune and vascular cell groups linked to established Cell Ontology parents. These provisional terms are distinct from the Siletti atlas terms. Marker labels retain the published symbol casing. The study description is \"Allen HMBA Basal Ganglia Release\".",
+      "scope": "Provisional, non-neuronal Group-level terms of the primate HMBA Basal Ganglia Consensus Taxonomy CCN20250428, as represented in the Basal Ganglia Ontology. Higher taxonomy levels and species-specific Clusters are excluded.",
+      "description": "Includes glial, immune and vascular cell groups linked to established Cell Ontology parents. These provisional terms are distinct from the Siletti atlas terms. Definitions and exact synonyms come from the Basal Ganglia Ontology; symbols are its cell type symbols. Marker labels retain the published symbol casing and represent curated Cell Annotation Schema marker sets. The study description is \"Allen HMBA Basal Ganglia Release\".",
       "properties": []
     },
     {

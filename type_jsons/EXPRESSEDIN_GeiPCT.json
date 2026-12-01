@@ -1,0 +1,105 @@
+{
+  "type": "EXPRESSEDIN_GeiPCT",
+  "kind": "edge",
+  "endpoints": {
+    "from": "Gene",
+    "to": "ProvCellType",
+    "direction": "directed"
+  },
+  "description": "Links human genes to provisional (transcriptomically defined) cell types in which they show source-specific expression enrichment or differential expression. The Allen whole-human-brain atlas and the Allen HMBA basal ganglia atlas contribute distinct assessments and measurements, each for its own provisional cell types.",
+  "sources": [
+    "Allen Whole human brain taxonomy",
+    "Allen HMBA Basal Ganglia"
+  ],
+  "common_properties": [
+    {
+      "name": "sources",
+      "type": "list of strings",
+      "description": "Data sources supporting the relationship.",
+      "provenance": "extracted"
+    },
+    {
+      "name": "last_updated",
+      "type": "datetime",
+      "description": "Time the relationship was last created or changed.",
+      "provenance": "extracted"
+    }
+  ],
+  "curator_notes": null,
+  "source_contributions": [
+    {
+      "source": "Allen Whole human brain taxonomy",
+      "scope": "Adult human brain cluster-level expression from Siletti et al. 2023 (DOI: 10.1126/science.add7046), for the provisional cell types (clusters and superclusters) associated with that study.",
+      "description": "A gene is linked to a cluster when it is enriched in that cluster with enrichment > 30, with no mean-expression cutoff. A supercluster is linked only when the gene is enriched in every one of its clusters; its values then pool the underlying clusters against all other atlas clusters, and pooled enrichment may be ≤ 30 without invalidating the relationship. Expression is inherited downward through the cell type hierarchy: a relationship to a parent means the gene is enriched in every cluster beneath it, and those clusters then carry no direct relationship of their own. Where enrichment extends to all subtypes of an established Cell Ontology cell type, it is recorded as a gene–cell type expression relationship to that cell type instead. Absence of a direct edge therefore does not imply absence of enrichment; check the cell type's ancestors.",
+      "properties": [
+        {
+          "name": "allen_group",
+          "type": "string (controlled vocabulary)",
+          "description": "\"Allen cluster enriched\" for relationships to an individual cluster; \"Allen enriched in all subtypes, pooled\" for relationships to a supercluster.",
+          "provenance": "extracted"
+        },
+        {
+          "name": "allen_enrichment",
+          "type": "float",
+          "description": "Allen enrichment of the gene in the cluster (or pooled clusters) against all other atlas clusters, using both the fraction of cells with non-zero expression and mean expression.",
+          "provenance": "extracted"
+        },
+        {
+          "name": "allen_mean_expression",
+          "type": "float",
+          "description": "Mean expression of the gene in the cluster; for superclusters, the cell-count-weighted mean across the underlying clusters.",
+          "provenance": "extracted"
+        }
+      ]
+    },
+    {
+      "source": "Allen HMBA Basal Ganglia",
+      "scope": "Provisional, non-neuronal (glial, immune and vascular) Group-level cell types in the HMBA basal ganglia consensus taxonomy CCN20250428, using human cells only. Macaque and marmoset cells are excluded; Groups without human clusters have no expression relationships.",
+      "description": "Identifies genes up-regulated in a Group relative to all other human basal ganglia clusters. Allen differential-expression criteria use a two-sided Welch t-test with Holm–Bonferroni correction (p < 0.01), penetrance q1 > 0.5, relative penetrance difference (q1 − q2) / max(q1, q2) > 0.7 and log2 fold change > 1. Here q1 and q2 are the fractions expressing the gene in the Group and background, respectively. When fewer than 30 genes fully pass, the closest near-misses satisfying p < 0.01, q1 > 0.1, relative penetrance difference > 0.1 and log2 fold change > 0.8 are admitted. The background includes every other human cluster in the statistics, whether or not its Group is in scope. This evidence concerns basal ganglia specificity; it does not establish specificity to the whole brain or other tissues. Absence of an edge does not mean lack of expression. Relationships apply directly to Groups and are not inherited by their ontology parents.",
+      "properties": [
+        {
+          "name": "hmba_group",
+          "type": "string (controlled vocabulary)",
+          "description": "\"HMBA Group differentially expressed\": the gene satisfies the Allen differential-expression criteria for this Group in human cells.",
+          "provenance": "extracted"
+        },
+        {
+          "name": "hmba_log2_fold_change",
+          "type": "float",
+          "description": "Group mean minus background mean in log2(CPM+1) units; > 0.8, and > 1 except for near-miss genes.",
+          "provenance": "extracted"
+        },
+        {
+          "name": "hmba_mean_expression",
+          "type": "float",
+          "description": "Mean expression across the Group’s human cells, in log2(CPM+1). A value of 0 means not detected; approximately 7 corresponds to 130 CPM.",
+          "provenance": "extracted"
+        },
+        {
+          "name": "hmba_mean_expression_other",
+          "type": "float",
+          "description": "Mean expression across all other human basal ganglia clusters, in log2(CPM+1).",
+          "provenance": "extracted"
+        },
+        {
+          "name": "hmba_fraction_expressing",
+          "type": "float",
+          "description": "Fraction of the Group’s human cells with expression ≥ 1 CPM (log2(CPM+1) ≥ 1).",
+          "provenance": "extracted"
+        },
+        {
+          "name": "hmba_fraction_expressing_other",
+          "type": "float",
+          "description": "Fraction of cells expressing the gene at ≥ 1 CPM among all other human basal ganglia clusters.",
+          "provenance": "extracted"
+        },
+        {
+          "name": "hmba_p_value",
+          "type": "float",
+          "description": "Two-sided Welch t-test p-value, Holm–Bonferroni-corrected across genes. Probabilities are clipped and never zero; very small values around 1e-12 and below indicate at least that significance, rather than an exact probability.",
+          "provenance": "extracted"
+        }
+      ]
+    }
+  ]
+}

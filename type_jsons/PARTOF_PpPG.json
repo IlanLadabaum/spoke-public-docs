@@ -34,14 +34,14 @@
   "source_contributions": [
     {
       "source": "Reactome",
-      "scope": "Complexes associated with Signaling Pathways (R-HSA-162582), Immune System (R-HSA-168256), and Diseases of signal transduction by growth factor receptors and second messengers (R-HSA-5663202), including their descendant pathways. Complexes include those associated with event participants, controllers and active units, and recursively nested complexes. Only proteins with a UniProt reference and an existing matching Protein node are represented.",
+      "scope": "Reactome human BioPAX data for Signaling Pathways (R-HSA-162582), Immune System (R-HSA-168256), and Diseases of signal transduction by growth factor receptors and second messengers (R-HSA-5663202), including their descendant pathways. Complexes include those associated with event participants, controllers and active units, and recursively nested complexes, including those reached through alternative sets. Only proteins with a UniProt reference and an existing matching Protein node are represented.",
       "description": "PwGroups retain Reactome compartment and modification variants as separate complexes. Protein compartment and modification variants share the base UniProt Protein node; isoform specificity is retained on the edge when available. Alternative protein sets are not expanded into members, and set membership does not produce these edges. Stoichiometry is not recorded.",
       "properties": [
         {
           "name": "reactome_isoform_accessions",
           "type": "list of strings",
           "description": "Isoform UniProt accessions of the protein instances contributing this membership.",
-          "notes": "`UniProtKB:`-prefixed, de-duplicated; union across all slots resolving to the edge. Omitted when every contributing instance referenced a base accession.",
+          "notes": "`UniProtKB:`-prefixed, de-duplicated, e.g. [\"UniProtKB:P15692-4\"]; union across all slots resolving to the edge (both reaction sides, multiple components). Omitted when every contributing instance referenced a base accession.",
           "provenance": "extracted"
         }
       ]

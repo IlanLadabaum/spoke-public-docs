@@ -1,0 +1,51 @@
+{
+  "type": "HAS_SOMA_LOCATION_CThslA",
+  "kind": "edge",
+  "endpoints": {
+    "from": "CellType",
+    "to": "Anatomy",
+    "direction": "directed"
+  },
+  "description": "The cell bodies (somata) of a Cell Ontology cell type are found in a broad basal ganglia region. Each relationship carries the curated share of the cell type's spatially mapped cells assigned to that region and the spatial assay used.",
+  "sources": [
+    "Allen HMBA Basal Ganglia"
+  ],
+  "common_properties": [
+    {
+      "name": "sources",
+      "type": "list of strings",
+      "description": "Sources supporting the soma-location relationship.",
+      "provenance": "extracted"
+    },
+    {
+      "name": "last_updated",
+      "type": "datetime",
+      "description": "Time the relationship was last updated.",
+      "provenance": "extracted"
+    }
+  ],
+  "curator_notes": null,
+  "source_contributions": [
+    {
+      "source": "Allen HMBA Basal Ganglia",
+      "scope": "Group-level cell types of the HMBA basal ganglia consensus primate taxonomy CCN20250428 that are established Cell Ontology terms, linked to broad basal ganglia regions (striatum, external and internal globus pallidus, substantia nigra, subthalamic nucleus). A cell type may have zero or more soma locations.",
+      "description": "Curated soma locations published in the Basal Ganglia Ontology for the taxonomy's Groups, used as published rather than recomputed. The assignments come from registering spatial transcriptomics data to the Allen common coordinate framework at the level of broad regions; registration can place cells in adjacent regions. Regions holding less than one tenth of a cell type's spatially mapped cells are not listed, and the remaining cells lie outside named structures or in regions below that cutoff, so a cell type's ratios across regions sum to less than 1. The curated values resemble the non-human primate (macaque and marmoset) spatial data, in which spatial localization is much stronger than in the human data.",
+      "properties": [
+        {
+          "name": "hmba_cell_ratio",
+          "type": "float",
+          "description": "Curated share of the cell type's spatially mapped cells assigned to this region. Its publishers do not document it; it is best explained as the fraction of the cell type's spatially mapped cells registered to the region, rounded to 0.1.",
+          "notes": "Required. Range 0.1–1.0 in steps of 0.1.",
+          "provenance": "extracted"
+        },
+        {
+          "name": "hmba_location_method",
+          "type": "string",
+          "description": "The spatial assay underlying the location assignment (e.g. \"MERFISH\").",
+          "notes": "Optional.",
+          "provenance": "extracted"
+        }
+      ]
+    }
+  ]
+}

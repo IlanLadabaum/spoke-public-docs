@@ -47,14 +47,14 @@
   "source_contributions": [
     {
       "source": "Reactome",
-      "scope": "Complexes associated with the human BioPAX export\u2019s Signaling Pathways (R-HSA-162582), Immune System (R-HSA-168256), and Diseases of signal transduction by growth factor receptors and second messengers (R-HSA-5663202) hierarchies, including descendant pathways. Scope includes complexes used by events, their catalysts and regulators, and active units, as well as nested complexes and complexes reached through entity sets. Non-human stable IDs, including viral complexes used in human pathways, are retained.",
-      "description": "Complexes with components represent entities present together; component membership expresses physical part-of relationships. Complex-typed sets represent alternatives and have no member edges: their member complexes are separate nodes without links to the set. Non-complex entity sets are excluded and their members do not substitute for them in participation or membership relationships. Component links cover proteins, compounds, DNA-associated genes, and other pathway groups when represented in SPOKE; RNA and generic entities have no component links. Catalysis and regulation relationships are absent even when their complexes are represented. Compartment, stoichiometry, and a complex-versus-set flag are not stored as properties.",
+      "scope": "Complexes associated with the human BioPAX export’s Signaling Pathways (R-HSA-162582), Immune System (R-HSA-168256), and Diseases of signal transduction by growth factor receptors and second messengers (R-HSA-5663202) hierarchies, including descendant pathways. Scope includes complexes used by biochemical reactions, degradations and template reactions, their catalysts and regulators, and active units, as well as nested complexes and complexes reached through entity sets. Stable IDs of other species are retained as given.",
+      "description": "Complexes with components represent entities present together; component membership expresses physical part-of relationships. Complex-typed sets represent alternatives and have no member edges: their member complexes are separate nodes without links to the set. Non-complex entity sets are excluded and their members do not substitute for them in participation or membership relationships. Component links cover proteins, compounds, DNA-associated genes, and other pathway groups when represented in SPOKE; RNA and generic entities have no component links. Unresolved components do not exclude the containing complex, so component links may be incomplete. Catalysis and regulation relationships are absent even when their complexes are represented. Compartment, stoichiometry, and a complex-versus-set flag are not stored as properties. PwGroup is distinct from the CORUM/IntAct Complex type: it preserves Reactome’s compartment- and modification-specific entities, nested complexes, and sets.",
       "properties": [
         {
           "name": "synonyms",
           "type": "list of strings",
           "description": "Reactome alternate names, excluding values equal to the display name without regard to case.",
-          "notes": "Omitted when empty.",
+          "notes": "Omitted when empty",
           "provenance": "extracted"
         }
       ]

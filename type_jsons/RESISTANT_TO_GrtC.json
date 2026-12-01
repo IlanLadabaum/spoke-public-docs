@@ -1,0 +1,130 @@
+{
+  "type": "RESISTANT_TO_GrtC",
+  "kind": "edge",
+  "endpoints": {
+    "from": "Gene",
+    "to": "Compound",
+    "direction": "directed"
+  },
+  "description": "An alteration in a gene, in the context of a CIViC molecular profile, is supported by curated clinical or preclinical evidence as predicting resistance to a drug. This relationship does not assert that the drug targets the gene. Evidence for the same gene, drug and resistance significance is collected on one relationship.",
+  "sources": [
+    "CIViC"
+  ],
+  "common_properties": [
+    {
+      "name": "sources",
+      "type": "list of strings",
+      "description": "Sources contributing evidence to the relationship.",
+      "provenance": "extracted",
+      "notes": "Never null."
+    },
+    {
+      "name": "last_updated",
+      "type": "datetime",
+      "description": "Date and time the relationship was last created or changed.",
+      "provenance": "extracted",
+      "notes": "Never null."
+    }
+  ],
+  "curator_notes": null,
+  "source_contributions": [
+    {
+      "source": "CIViC",
+      "homepage": "https://civicdb.org",
+      "scope": "Editor-accepted Predictive evidence with direction Supports and significance Resistance, for genes and compounds represented in SPOKE. Flagged evidence and evidence without a Disease Ontology identifier are included. Does Not Support evidence is excluded, so null or inconclusive findings do not appear even when a gene\u2013drug pair also has supporting evidence. Fusion components, Factor variants such as tumor mutational burden or microsatellite instability, and genes under NOT or marked Wildtype are excluded. Drug classes, acronym regimens without named components, non-drug treatments and drugs absent from SPOKE are outside scope.",
+      "description": "CIViC (Clinical Interpretation of Variants in Cancer) provides expert-curated evidence items describing a publication finding about a molecular profile in a disease. Every eligible gene in a multi-gene profile carries the evidence, including AND profiles whose full co-requirement must be read from molecular_profiles. Multi-drug evidence is represented for each drug; Combination evidence retains the full combination in combination_therapies. Regimens explicitly naming their component drugs can contribute to those compounds. Index-aligned per-evidence lists: position i in every list describes the same evidence item. Items are ordered by CIViC evidence ID, ascending numeric. Numbers are stored as strings. A missing source value is stored as the literal string \"NaN\" in its slot. If every slot of a property on an edge is \"NaN\", that property is omitted from the edge.",
+      "properties": [
+        {
+          "name": "variants",
+          "type": "list of strings",
+          "description": "Alterations of this gene represented in the molecular profile.",
+          "provenance": "extracted",
+          "notes": "Several of this gene's variants in one profile are \";\"-joined in variant-ID order."
+        },
+        {
+          "name": "molecular_profiles",
+          "type": "list of strings",
+          "description": "The full molecular profile, preserving the logical combination of variants.",
+          "provenance": "extracted",
+          "notes": "Verbatim full profile string."
+        },
+        {
+          "name": "diseases",
+          "type": "list of strings",
+          "description": "Disease context of the evidence item.",
+          "provenance": "extracted",
+          "notes": "Verbatim disease name."
+        },
+        {
+          "name": "disease_ids",
+          "type": "list of strings",
+          "description": "Disease Ontology identifier for the disease context.",
+          "provenance": "extracted",
+          "notes": "Full CURIE \"DOID:<doid>\". Stored as-is even when SPOKE holds no Disease with that DOID (property only; no Disease link)."
+        },
+        {
+          "name": "evidence_levels",
+          "type": "list of strings",
+          "description": "CIViC evidence level, classifying the study type.",
+          "provenance": "extracted",
+          "notes": "One of \"A\"\u2026\"E\"."
+        },
+        {
+          "name": "ratings",
+          "type": "list of strings",
+          "description": "CIViC curator rating; the rating is largely subjective.",
+          "provenance": "extracted",
+          "notes": "\"1\"\u2026\"5\"."
+        },
+        {
+          "name": "pubmed_ids",
+          "type": "list of strings",
+          "description": "PubMed identifier of the supporting citation.",
+          "provenance": "extracted",
+          "notes": "\"NaN\" when no PubMed ID, including ASCO/ASH abstract rows, whose citation ID is a DOI and is not stored."
+        },
+        {
+          "name": "urls",
+          "type": "list of strings",
+          "description": "Link to the CIViC evidence page.",
+          "provenance": "extracted"
+        },
+        {
+          "name": "nct_ids",
+          "type": "list of strings",
+          "description": "Clinical trial identifiers associated with the evidence item.",
+          "provenance": "extracted",
+          "notes": "Several trials for one row are \";\"-joined in one slot."
+        },
+        {
+          "name": "therapy_interaction_types",
+          "type": "list of strings",
+          "description": "How the therapies in a multi-drug evidence item relate to each other.",
+          "provenance": "extracted",
+          "notes": "Verbatim (\"Combination\" / \"Substitutes\" / \"Sequential\"). \"NaN\" for single-therapy rows."
+        },
+        {
+          "name": "combination_therapies",
+          "type": "list of strings",
+          "description": "All therapies named in Combination evidence, including therapies without a corresponding Compound. A combination result should be interpreted in its full treatment context.",
+          "provenance": "extracted",
+          "notes": "For Combination rows only: names are \";\"-joined in CIViC's listed order. \"NaN\" for non-Combination rows."
+        },
+        {
+          "name": "last_review_dates",
+          "type": "list of strings",
+          "description": "CIViC review date for the evidence item.",
+          "provenance": "extracted",
+          "notes": "ISO YYYY-MM-DD."
+        },
+        {
+          "name": "is_flagged",
+          "type": "list of strings",
+          "description": "Whether CIViC has flagged the evidence item for curator review.",
+          "provenance": "extracted",
+          "notes": "\"true\" / \"false\"."
+        }
+      ]
+    }
+  ]
+}

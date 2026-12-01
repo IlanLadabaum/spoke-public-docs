@@ -1,0 +1,58 @@
+{
+  "type": "IN_MARKER_SET_GimsPCT",
+  "kind": "edge",
+  "endpoints": {
+    "from": "Gene",
+    "to": "ProvCellType",
+    "direction": "directed"
+  },
+  "description": "Membership of a gene in the characterizing marker gene set published for a provisional cell type. One relationship links each member gene that is represented by a SPOKE Gene node to the provisional cell type; the complete marker set, including members without a Gene node in SPOKE, is listed on every relationship from that set.",
+  "sources": [
+    "Allen HMBA Basal Ganglia",
+    "Provisional Cell Ontology"
+  ],
+  "common_properties": [
+    {
+      "name": "marker_set_genes",
+      "type": "list of strings",
+      "description": "All members of the cell type's marker set, including genes that have no Gene node in SPOKE. Every relationship from the same marker set carries the identical list.",
+      "notes": "Optional. Entry format depends on source: Allen HMBA Basal Ganglia uses \"NCBIGene:<n> (<SYMBOL>)\" (e.g. \"NCBIGene:2571 (GAD1)\"), or \"NCBIGene:<n>\" alone when no symbol is available; Provisional Cell Ontology uses \"ENSG\u2026 (SYMBOL)\" (e.g. \"ENSG00000010319 (SEMA3G)\").",
+      "provenance": "extracted"
+    },
+    {
+      "name": "sources",
+      "type": "list of strings",
+      "description": "Sources supporting the marker-set relationship.",
+      "provenance": "extracted"
+    },
+    {
+      "name": "last_updated",
+      "type": "datetime",
+      "description": "Time the relationship was last updated.",
+      "provenance": "extracted"
+    }
+  ],
+  "curator_notes": null,
+  "source_contributions": [
+    {
+      "source": "Allen HMBA Basal Ganglia",
+      "scope": "Provisional, non-neuronal Group-level cell types (glial, immune and vascular) from the HMBA basal ganglia consensus primate taxonomy CCN20250428 that have a curated marker set. Marker sets contain one to five genes. Higher taxonomy levels (Neighborhood, Class and Subclass) and species-specific Clusters are outside this scope.",
+      "description": "Curated marker genes published with the taxonomy's Cell Annotation Schema, as represented in the Basal Ganglia Ontology. These marker sets carry no quality score. Gene symbols in marker_set_genes are the official human symbols from the ABC Atlas gene table; a member absent from that table is listed by NCBI Gene identifier alone.",
+      "properties": []
+    },
+    {
+      "source": "Provisional Cell Ontology",
+      "scope": "Leaf clusters of the Siletti et al. 2023 whole-human-brain atlas (DOI: 10.1126/science.add7046) in the Provisional Cell Ontology. Supercluster terms have no marker set and therefore no marker-set relationships.",
+      "description": "Each cluster's NS-Forest characterizing marker set as published in the Provisional Cell Ontology, together with the set's F-beta score.",
+      "properties": [
+        {
+          "name": "marker_set_fbeta",
+          "type": "float",
+          "description": "F-beta score of the marker set (PCL_0010062). Every relationship from the same marker set carries the same score.",
+          "notes": "Optional.",
+          "provenance": "extracted"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "type": "DECREASEDIN_PdD",
+  "kind": "edge",
+  "endpoints": {
+    "from": "Protein",
+    "to": "Disease",
+    "direction": "directed"
+  },
+  "description": "Published literature reports decreased protein levels in patients with the disease. The ISB contribution concerns reduced levels in the blood of COVID-19 patients.",
+  "sources": [
+    "ISB"
+  ],
+  "common_properties": [
+    {
+      "name": "sources",
+      "type": "list of strings",
+      "description": "Sources supporting the relationship; ISB identifies the Institute for Systems Biology literature set.",
+      "notes": "Never null",
+      "provenance": "extracted"
+    },
+    {
+      "name": "last_updated",
+      "type": "datetime",
+      "description": "Time the edge was created or last updated.",
+      "notes": "Never null",
+      "provenance": "extracted"
+    }
+  ],
+  "curator_notes": null,
+  "source_contributions": [
+    {
+      "source": "ISB",
+      "scope": "Frozen 2020 COVID-19 literature set compiled by the Institute for Systems Biology, covering blood proteins reported as decreased in published studies and preprints. Proteins and diseases are restricted to those represented in SPOKE.",
+      "description": "The direction reflects literature reports, rather than measurements made by ISB. Supporting evidence is recorded as PubMed IDs and preprint DOIs. A missing citation property indicates no citation of that kind; the decrease assertion can exist without either citation property. The recovered source reflects the last successful load and excludes records that never resolved or were subsequently lost through changes to the represented entities.",
+      "properties": [
+        {
+          "name": "isb_pubmed_ids",
+          "type": "list of strings (bare-digit PMIDs)",
+          "description": "PubMed articles supporting the reported decrease.",
+          "notes": "Store PMIDs as bare digit strings (e.g. \"32563194\"), with no PMID: prefix. Duplicates within one edge's list are removed. Order carries no meaning in the source. If the cleaned list is empty, the property is omitted (never null, never an empty list).",
+          "provenance": "extracted"
+        },
+        {
+          "name": "isb_preprint_dois",
+          "type": "list of strings (bare DOIs)",
+          "description": "Preprints supporting the reported decrease.",
+          "notes": "Store the bare DOI, e.g. 10.1101/2020.03.12.20034736. Duplicates within one edge's list are removed. Order carries no meaning in the source. Omitted when empty; never null or an empty list.",
+          "provenance": "extracted"
+        }
+      ]
+    }
+  ]
+}

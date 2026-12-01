@@ -1,0 +1,59 @@
+{
+  "type": "TRANSPORTS_PtC",
+  "kind": "edge",
+  "endpoints": {
+    "from": "Protein",
+    "to": "Compound",
+    "direction": "directed"
+  },
+  "description": "A protein is a component of a TCDB-classified transport system that carries the linked compound. Substrates are assigned to whole systems, so this relationship does not establish that an individual protein subunit physically binds or moves the compound by itself. There is exactly one edge per (Protein, Compound) pair, even when several TC systems support the relationship.",
+  "sources": [
+    "TCDB"
+  ],
+  "common_properties": [
+    {
+      "name": "sources",
+      "type": "list of strings",
+      "description": "Data sources supporting the relationship.",
+      "provenance": "extracted"
+    },
+    {
+      "name": "last_updated",
+      "type": "datetime",
+      "description": "Time the relationship was last updated.",
+      "provenance": "extracted"
+    }
+  ],
+  "curator_notes": null,
+  "source_contributions": [
+    {
+      "source": "TCDB",
+      "homepage": "https://www.tcdb.org",
+      "scope": "All TC classes are in scope, including class 8 accessory factors (including toxins that target channels and carriers) and class 9 incompletely characterized transport systems. Coverage is limited to UniProt proteins and substrate compounds represented in SPOKE; TC systems without substrate entries contribute no relationships. Substrates include specific chemical structures and ChEBI chemical classes, including proteins, peptides, DNA, RNA species, electrons, unspecified sugars and amino acids, and chemical groups. Excluded generic substrate terms are molecule, ion, cation, anion, polyelectrolyte macromolecule, macromolecule, drug, toxin, neurotransmitter, antimicrobial agent, metabolite, xenobiotic, detergent, osmolyte, biological pigment, and base; other chemical classes, including more specific charge categories, are retained.",
+      "description": "TCDB classifies membrane transport systems and records their protein components and substrates. Each listed component is associated with every substrate of its system; no subunit-role property distinguishes components that contact the substrate. Different substrate forms may share a Compound endpoint, including charged and neutral forms or a coarser chemical entity. The Compound node supplies the substrate name; TCDB substrate labels are not stored on the relationship. TC class and subclass names can be looked up from the leading levels of tc_id at https://www.tcdb.org/browse.php.",
+      "properties": [
+        {
+          "name": "tc_id",
+          "type": "list of strings",
+          "description": "Full TC numbers of the transport systems supporting the protein–compound relationship. The hierarchical levels denote class (transport mechanism), subclass, family, subfamily, and system; some TC numbers have a sixth level.",
+          "provenance": "extracted",
+          "notes": "Distinct values only. Sorted ascending by TC number compared level by level, numeric levels numerically and letter levels alphabetically. Six-level TC numbers sort after their five-level prefix. Never empty. Always a list, including with one TC number."
+        },
+        {
+          "name": "tc_family",
+          "type": "list of strings",
+          "description": "TC family identifiers, given by the first three levels of each supporting TC number.",
+          "provenance": "extracted",
+          "notes": "Position-aligned with tc_id: element i is the family of tc_id[i]. Same length as tc_id; a family is repeated if two TC numbers share it. Always a list, including with one TC number."
+        },
+        {
+          "name": "tc_family_name",
+          "type": "list of strings",
+          "description": "Human-readable names of the corresponding TC families, with leading and trailing whitespace removed.",
+          "provenance": "extracted",
+          "notes": "Position-aligned with tc_id and tc_family whenever present; same length. If a family is absent from the family table or its name is blank after trimming, its position holds the string \"NaN\". If every position would be \"NaN\" (including the single-TC-number case), the property is omitted."
+        }
+      ]
+    }
+  ]
+}

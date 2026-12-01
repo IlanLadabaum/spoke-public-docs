@@ -6,7 +6,7 @@
     "to": "PwGroup",
     "direction": "directed"
   },
-  "description": "A Reactome pathway group is a physical component of a containing pathway group. The relationship represents directly curated complex composition, with components present together rather than alternative set membership.",
+  "description": "A Reactome pathway group is a directly curated physical component of a containing pathway group. Components are present together, rather than representing alternative set membership.",
   "sources": [
     "Reactome"
   ],
@@ -35,7 +35,7 @@
     {
       "source": "Reactome",
       "scope": "Complexes represented in the human BioPAX export within Signaling Pathways (R-HSA-162582), Immune System (R-HSA-168256), and Diseases of signal transduction by growth factor receptors and second messengers (R-HSA-5663202), including descendant pathways. Complexes include those reached from event participants, controllers, and active units, recursively through complex components and set members.",
-      "description": "Each compartment and modification variant of a complex has its own PwGroup node. A Complex-typed set of alternative complexes can itself be a component of a containing complex, but its alternative members are never linked to the set. Stoichiometry is not represented.",
+      "description": "Each compartment and modification variant of a complex has its own PwGroup node. A Complex-typed set of alternative complexes can itself be a component of a containing complex, but its alternative members are not linked to the set. Stoichiometry is not represented. Complexes with non-human Reactome stable IDs can occur in these human pathways.",
       "properties": []
     }
   ]

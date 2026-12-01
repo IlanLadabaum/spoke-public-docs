@@ -34,8 +34,8 @@
   "source_contributions": [
     {
       "source": "Reactome",
-      "scope": "Complexes associated with Signaling Pathways (R-HSA-162582), Immune System (R-HSA-168256), and Diseases of signal transduction by growth factor receptors and second messengers (R-HSA-5663202), including their descendant pathways. Complexes include those reachable through event participants, controllers, active units, nested components and set members.",
-      "description": "Represents direct DNA components of complexes, with each compartment and modification variant of a complex kept distinct. Only DNA entities with an Ensembl gene ID matching an existing Gene are represented; RNA entities and non-complex sets are excluded. Alternative set members are never asserted to be physical components of the set. Stoichiometry is not represented.",
+      "scope": "Reactome BioPAX human data for complexes associated with Signaling Pathways (R-HSA-162582), Immune System (R-HSA-168256), and Diseases of signal transduction by growth factor receptors and second messengers (R-HSA-5663202), including their descendant pathways. Complex coverage includes event inputs, outputs, participants and products, controllers and active units, and complexes nested within components or alternative-member sets.",
+      "description": "Represents direct DNA components of complexes, with each compartment and modification variant of a complex kept distinct. DNA entities are represented only when their Ensembl gene ID exactly matches an existing Gene; when several Gene nodes carry that ID, each is linked. RNA entities and non-complex sets are excluded. Alternative set members are never asserted to be physical components of the set. Stoichiometry is not represented.",
       "properties": []
     }
   ]

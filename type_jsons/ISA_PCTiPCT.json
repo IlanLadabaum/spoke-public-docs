@@ -1,0 +1,36 @@
+{
+  "type": "ISA_PCTiPCT",
+  "kind": "edge",
+  "endpoints": {
+    "from": "ProvCellType",
+    "to": "ProvCellType",
+    "direction": "child to parent"
+  },
+  "description": "An \u201cis a\u201d relationship from a provisional cell type to its provisional parent, based on a named subclass relationship in the Provisional Cell Ontology.",
+  "sources": [
+    "Provisional Cell Ontology"
+  ],
+  "common_properties": [
+    {
+      "name": "sources",
+      "type": "list of strings",
+      "description": "Data sources contributing this relationship.",
+      "provenance": "extracted"
+    },
+    {
+      "name": "last_updated",
+      "type": "datetime",
+      "description": "Time this relationship was last created or updated.",
+      "provenance": "extracted"
+    }
+  ],
+  "curator_notes": null,
+  "source_contributions": [
+    {
+      "source": "Provisional Cell Ontology",
+      "scope": "Transcriptomically defined human brain cell types from the Siletti et al. 2023 whole-human-brain atlas (DOI: 10.1126/science.add7046). Both child and parent must belong to the selected study scope.",
+      "description": "Connects provisional cell types to their provisional parent superclusters.",
+      "properties": []
+    }
+  ]
+}

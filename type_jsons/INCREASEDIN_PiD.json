@@ -1,0 +1,53 @@
+{
+  "type": "INCREASEDIN_PiD",
+  "kind": "edge",
+  "endpoints": {
+    "from": "Protein",
+    "to": "Disease",
+    "direction": "directed"
+  },
+  "description": "Published literature reports the protein as increased (elevated levels) in patients with the disease.",
+  "sources": [
+    "ISB"
+  ],
+  "common_properties": [
+    {
+      "name": "sources",
+      "type": "list of strings",
+      "description": "Sources contributing to this relationship.",
+      "notes": "Never null",
+      "provenance": "extracted"
+    },
+    {
+      "name": "last_updated",
+      "type": "datetime",
+      "description": "Time this relationship was last updated.",
+      "notes": "Never null",
+      "provenance": "extracted"
+    }
+  ],
+  "curator_notes": null,
+  "source_contributions": [
+    {
+      "source": "ISB",
+      "scope": "Frozen 2020 COVID-19 literature set, covering proteins, mostly cytokines and chemokines, reported as raised in the blood of COVID-19 patients.",
+      "description": "The Institute for Systems Biology compiled reports from published studies and preprints; these are literature reports, not measurements made by ISB. Supporting PubMed articles and preprint DOIs are recorded separately. The source represents a reconstructed historical subset: unresolved source rows, duplicate rows, and relationships lost to later node changes are absent. A relationship can assert an increase even when neither citation property is present.",
+      "properties": [
+        {
+          "name": "isb_pubmed_ids",
+          "type": "list of strings (bare-digit PMIDs)",
+          "description": "PubMed identifiers of articles supporting the reported increase.",
+          "notes": "Store PMIDs as bare digit strings (e.g. \"32563194\"), with no `PMID:` prefix. If the cleaned list is empty, the property is omitted (never null, never an empty list). Order carries no meaning in the source.",
+          "provenance": "extracted"
+        },
+        {
+          "name": "isb_preprint_dois",
+          "type": "list of strings (bare DOIs)",
+          "description": "DOIs of preprints supporting the reported increase.",
+          "notes": "Store the bare DOI, e.g. `10.1101/2020.03.12.20034736`. Omitted when empty; edge still created. Order carries no meaning in the source.",
+          "provenance": "extracted"
+        }
+      ]
+    }
+  ]
+}
